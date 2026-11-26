@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-hud: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+
+  --color-void: #02040a;
+  --color-hud: #9fb3d6;
+  --color-hud-dim: rgb(159 179 214 / 0.55);
+  --color-line: rgb(140 165 215 / 0.22);
+  --color-glow: #cfe1ff;
+  --color-ice: #8fdcff;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-void);
+  color: #e6edf8;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  touch-action: manipulation;
+}
+
+::selection {
+  background: rgb(143 220 255 / 0.3);
+}
+
+@layer components {
+/* Shared HUD typography */
+.hud-text {
+  font-family: var(--font-hud);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--color-hud);
+  text-shadow: 0 1px 6px rgb(2 4 10 / 0.9);
+}
+
+@media (min-width: 768px) {
+  .hud-text {
+    font-size: 12px;
+  }
+}
+
+.text-glow {
+  text-shadow:
+    0 0 18px rgb(140 190 255 / 0.45),
+    0 0 42px rgb(120 160 255 / 0.25);
+}
+
+.focus-ring:focus-visible {
+  outline: 1px solid rgb(143 220 255 / 0.8);
+  outline-offset: 4px;
+}
+}
+
+/* Subtle bob for the downward indicator */
+@keyframes hud-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 0.95;
+  }
+}
+
+.animate-hud-bob {
+  animation: hud-bob 2.8s ease-in-out infinite;
+}
+
+/* Diamond marker pulse when hovered / pinged */
+@keyframes marker-pulse {
+  0% {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(45deg) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.marker-pulse {
+  animation: marker-pulse 1.6s ease-out infinite;
+}
+
+/* Holographic scan line sweeping the target preview */
+@keyframes hologram-scan {
+  0% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(70px);
+  }
+}
+
+.hologram-scan {
+  top: 0;
+  background: linear-gradient(to bottom, transparent, rgb(143 220 255 / 0.22), transparent);
+  animation: hologram-scan 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hud-bob,
+  .marker-pulse {
+    animation: none;
+  }
+}
+
+[data-motion="reduced"] .animate-hud-bob,
+[data-motion="reduced"] .marker-pulse {
+  animation: none;
+}
